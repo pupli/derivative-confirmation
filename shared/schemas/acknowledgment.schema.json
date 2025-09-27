@@ -1,0 +1,174 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Acknowledgment",
+  "type": "object",
+  "properties": {
+    "ack_id": {
+      "type": "string",
+      "description": "Unique acknowledgment identifier"
+    },
+    "conf_id": {
+      "type": "string",
+      "description": "Associated confirmation identifier"
+    },
+    "trade_id": {
+      "type": "string",
+      "description": "Associated trade identifier"
+    },
+    "client_id": {
+      "type": "string",
+      "description": "Client providing acknowledgment"
+    },
+    "method": {
+      "type": "string",
+      "enum": ["Portal", "FIX", "ISO20022", "Email", "API"],
+      "description": "Acknowledgment method"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["Affirm", "Reject", "Qualified", "Pending"],
+      "description": "Acknowledgment status"
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Reason code"
+          },
+          "description": {
+            "type": "string",
+            "description": "Reason description"
+          },
+          "category": {
+            "type": "string",
+            "enum": ["Price", "Quantity", "Date", "Settlement", "Other"],
+            "description": "Reason category"
+          }
+        },
+        "required": ["code", "description"]
+      },
+      "description": "Rejection or qualification reasons"
+    },
+    "comments": {
+      "type": "string",
+      "description": "Additional comments from client"
+    },
+    "matched_fields": {
+      "type": "object",
+      "description": "Fields comparison for 3-way matching",
+      "properties": {
+        "trade_details": {
+          "type": "object",
+          "properties": {
+            "quantity_match": {
+              "type": "boolean"
+            },
+            "price_match": {
+              "type": "boolean"
+            },
+            "date_match": {
+              "type": "boolean"
+            },
+            "currency_match": {
+              "type": "boolean"
+            }
+          }
+        },
+        "settlement_details": {
+          "type": "object",
+          "properties": {
+            "account_match": {
+              "type": "boolean"
+            },
+            "value_date_match": {
+              "type": "boolean"
+            }
+          }
+        },
+        "overall_match": {
+          "type": "boolean",
+          "description": "Overall matching result"
+        }
+      }
+    },
+    "processing": {
+      "type": "object",
+      "properties": {
+        "auto_processed": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether acknowledgment was auto-processed"
+        },
+        "requires_manual_review": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether manual review is required"
+        },
+        "case_id": {
+          "type": "string",
+          "description": "Associated case ID if manual intervention needed"
+        }
+      }
+    },
+    "timestamps": {
+      "type": "object",
+      "properties": {
+        "ack_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Client acknowledgment timestamp"
+        },
+        "received_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "System receipt timestamp"
+        },
+        "processed_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Processing completion timestamp"
+        }
+      },
+      "required": ["ack_at", "received_at"]
+    },
+    "source_message": {
+      "type": "object",
+      "properties": {
+        "message_id": {
+          "type": "string",
+          "description": "Source message identifier"
+        },
+        "message_type": {
+          "type": "string",
+          "description": "Source message type (FIX tag 35, etc.)"
+        },
+        "raw_payload": {
+          "type": "string",
+          "description": "Original acknowledgment message"
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Record creation timestamp"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Record update timestamp"
+    }
+  },
+  "required": [
+    "ack_id",
+    "conf_id",
+    "trade_id",
+    "client_id",
+    "method",
+    "status",
+    "timestamps"
+  ]
+}

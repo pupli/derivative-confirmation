@@ -1,0 +1,21 @@
+{
+  "name": "@tcp/types",
+  "version": "1.0.0",
+  "description": "Shared TypeScript types and interfaces for Trade Confirmation Platform",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit",
+    "test": "jest"
+  },
+  "dependencies": {
+    "ajv": "^8.12.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.1.0",
+    "jest": "^29.6.0"
+  }
+}

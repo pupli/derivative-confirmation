@@ -1,0 +1,177 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Confirmation",
+  "type": "object",
+  "properties": {
+    "conf_id": {
+      "type": "string",
+      "description": "Unique confirmation identifier"
+    },
+    "trade_id": {
+      "type": "string",
+      "description": "Associated trade identifier"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1,
+      "description": "Confirmation version"
+    },
+    "channel": {
+      "type": "string",
+      "enum": ["SWIFT", "FIX", "Email", "Portal"],
+      "description": "Delivery channel"
+    },
+    "format": {
+      "type": "string",
+      "enum": ["PDF", "XML", "ISO20022", "FIX", "JSON"],
+      "description": "Confirmation format"
+    },
+    "payload_uri": {
+      "type": "string",
+      "description": "URI to confirmation payload (PDF/XML)"
+    },
+    "payload_hash": {
+      "type": "string",
+      "description": "SHA-256 hash of payload for integrity"
+    },
+    "template_id": {
+      "type": "string",
+      "description": "Template used for generation"
+    },
+    "recipient": {
+      "type": "object",
+      "properties": {
+        "client_id": {
+          "type": "string",
+          "description": "Client identifier"
+        },
+        "contact_info": {
+          "type": "object",
+          "properties": {
+            "email": {
+              "type": "string",
+              "format": "email"
+            },
+            "swift_address": {
+              "type": "string"
+            },
+            "fix_session": {
+              "type": "string"
+            }
+          }
+        },
+        "preferences": {
+          "type": "object",
+          "properties": {
+            "preferred_channel": {
+              "type": "string",
+              "enum": ["SWIFT", "FIX", "Email", "Portal"]
+            },
+            "backup_channel": {
+              "type": "string",
+              "enum": ["SWIFT", "FIX", "Email", "Portal"]
+            }
+          }
+        }
+      },
+      "required": ["client_id"]
+    },
+    "delivery_status": {
+      "type": "string",
+      "enum": ["Pending", "Sent", "Delivered", "Failed", "Rejected"],
+      "default": "Pending",
+      "description": "Delivery status"
+    },
+    "delivery_attempts": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "Number of delivery attempts"
+    },
+    "delivery_timestamps": {
+      "type": "object",
+      "properties": {
+        "generated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Confirmation generation timestamp"
+        },
+        "sent_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Delivery timestamp"
+        },
+        "delivered_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Delivery confirmation timestamp"
+        },
+        "failed_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Delivery failure timestamp"
+        }
+      }
+    },
+    "sla": {
+      "type": "object",
+      "properties": {
+        "deadline": {
+          "type": "string",
+          "format": "date-time",
+          "description": "SLA deadline for confirmation"
+        },
+        "reminder_sent": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether reminder was sent"
+        },
+        "escalated": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether case was escalated"
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "correlation_id": {
+          "type": "string",
+          "description": "Correlation ID for tracking"
+        },
+        "business_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Business date for reporting"
+        },
+        "regulatory_flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Regulatory requirement flags"
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Record creation timestamp"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Record update timestamp"
+    }
+  },
+  "required": [
+    "conf_id",
+    "trade_id",
+    "channel",
+    "format",
+    "recipient",
+    "delivery_timestamps"
+  ]
+}

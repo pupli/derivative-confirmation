@@ -1,0 +1,212 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Case",
+  "type": "object",
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "description": "Unique case identifier"
+    },
+    "trade_id": {
+      "type": "string",
+      "description": "Associated trade identifier"
+    },
+    "conf_id": {
+      "type": "string",
+      "description": "Associated confirmation identifier"
+    },
+    "ack_id": {
+      "type": "string",
+      "description": "Associated acknowledgment identifier"
+    },
+    "category": {
+      "type": "string",
+      "enum": ["Break", "Stale", "MissingField", "Routing", "SLA", "Technical", "Other"],
+      "description": "Case category"
+    },
+    "subcategory": {
+      "type": "string",
+      "description": "Detailed subcategory"
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["Low", "Medium", "High", "Critical"],
+      "description": "Case severity level"
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["Low", "Medium", "High", "Urgent"],
+      "description": "Case priority"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["Open", "InProgress", "Resolved", "Closed", "Escalated"],
+      "default": "Open",
+      "description": "Case status"
+    },
+    "title": {
+      "type": "string",
+      "description": "Case title/summary"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed case description"
+    },
+    "sla": {
+      "type": "object",
+      "properties": {
+        "deadline": {
+          "type": "string",
+          "format": "date-time",
+          "description": "SLA deadline for resolution"
+        },
+        "escalation_deadline": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Escalation deadline"
+        },
+        "breached": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether SLA was breached"
+        }
+      }
+    },
+    "assignment": {
+      "type": "object",
+      "properties": {
+        "assigned_to": {
+          "type": "string",
+          "description": "User assigned to case"
+        },
+        "assigned_team": {
+          "type": "string",
+          "description": "Team assigned to case"
+        },
+        "assigned_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Assignment timestamp"
+        }
+      }
+    },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "action": {
+            "type": "string",
+            "description": "Action taken"
+          },
+          "actor": {
+            "type": "string",
+            "description": "User who performed action"
+          },
+          "details": {
+            "type": "string",
+            "description": "Action details"
+          },
+          "automated": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether action was automated"
+          }
+        },
+        "required": ["timestamp", "action", "actor"]
+      },
+      "description": "Case timeline and audit trail"
+    },
+    "resolution": {
+      "type": "object",
+      "properties": {
+        "resolution_type": {
+          "type": "string",
+          "enum": ["Resend", "Amend", "Cancel", "ManualConfirm", "ClientContact", "Other"]
+        },
+        "resolution_details": {
+          "type": "string",
+          "description": "Details of resolution action"
+        },
+        "resolved_by": {
+          "type": "string",
+          "description": "User who resolved the case"
+        },
+        "resolved_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Resolution timestamp"
+        },
+        "verification_required": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether resolution requires verification"
+        }
+      }
+    },
+    "escalation": {
+      "type": "object",
+      "properties": {
+        "escalated_to": {
+          "type": "string",
+          "description": "Escalated to user/team"
+        },
+        "escalated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Escalation timestamp"
+        },
+        "escalation_reason": {
+          "type": "string",
+          "description": "Reason for escalation"
+        }
+      }
+    },
+    "related_data": {
+      "type": "object",
+      "properties": {
+        "client_id": {
+          "type": "string",
+          "description": "Associated client"
+        },
+        "product_type": {
+          "type": "string",
+          "description": "Trade product type"
+        },
+        "channel": {
+          "type": "string",
+          "description": "Delivery channel involved"
+        },
+        "error_codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "System error codes"
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Case creation timestamp"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last update timestamp"
+    }
+  },
+  "required": [
+    "case_id",
+    "category",
+    "severity",
+    "status",
+    "title",
+    "description"
+  ]
+}

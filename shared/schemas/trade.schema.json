@@ -1,0 +1,174 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Trade",
+  "type": "object",
+  "properties": {
+    "trade_id": {
+      "type": "string",
+      "description": "Global unique trade identifier"
+    },
+    "source_id": {
+      "type": "string",
+      "description": "Source system identifier"
+    },
+    "source_message_id": {
+      "type": "string",
+      "description": "Original message ID from source system"
+    },
+    "deal_id": {
+      "type": "string",
+      "description": "Deal identifier from source system"
+    },
+    "product_type": {
+      "type": "string",
+      "enum": ["FX", "Equity", "FixedIncome", "Derivatives", "Commodity"],
+      "description": "Type of financial product"
+    },
+    "direction": {
+      "type": "string",
+      "enum": ["Buy", "Sell"],
+      "description": "Trade direction"
+    },
+    "quantity": {
+      "type": "number",
+      "description": "Trade quantity"
+    },
+    "notional": {
+      "type": "number",
+      "description": "Notional amount"
+    },
+    "price": {
+      "type": "number",
+      "description": "Trade price"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "Currency code (ISO 4217)"
+    },
+    "trade_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Trade execution date"
+    },
+    "value_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Settlement date"
+    },
+    "parties": {
+      "type": "object",
+      "properties": {
+        "counterparty_lei": {
+          "type": "string",
+          "description": "Counterparty Legal Entity Identifier"
+        },
+        "counterparty_name": {
+          "type": "string",
+          "description": "Counterparty name"
+        },
+        "executing_party_lei": {
+          "type": "string",
+          "description": "Executing party LEI"
+        }
+      },
+      "required": ["counterparty_lei", "counterparty_name"]
+    },
+    "accounts": {
+      "type": "object",
+      "properties": {
+        "client_account": {
+          "type": "string",
+          "description": "Client account identifier"
+        },
+        "house_account": {
+          "type": "string",
+          "description": "House account identifier"
+        }
+      }
+    },
+    "venue": {
+      "type": "string",
+      "description": "Execution venue"
+    },
+    "execution_timestamps": {
+      "type": "object",
+      "properties": {
+        "executed_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Execution timestamp"
+        },
+        "received_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "System receipt timestamp"
+        },
+        "processed_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Processing timestamp"
+        }
+      },
+      "required": ["executed_at", "received_at"]
+    },
+    "trader": {
+      "type": "string",
+      "description": "Trader identifier"
+    },
+    "booking_system": {
+      "type": "string",
+      "description": "Source booking system"
+    },
+    "instrument": {
+      "type": "object",
+      "properties": {
+        "isin": {
+          "type": "string",
+          "description": "ISIN code"
+        },
+        "symbol": {
+          "type": "string",
+          "description": "Trading symbol"
+        },
+        "description": {
+          "type": "string",
+          "description": "Instrument description"
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["Pending", "Confirmed", "Rejected", "Cancelled", "Amended"],
+      "default": "Pending",
+      "description": "Trade confirmation status"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1,
+      "description": "Trade version for amendments"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Record creation timestamp"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Record update timestamp"
+    }
+  },
+  "required": [
+    "trade_id",
+    "source_id",
+    "source_message_id",
+    "product_type",
+    "direction",
+    "currency",
+    "trade_date",
+    "parties",
+    "execution_timestamps"
+  ]
+}

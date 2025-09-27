@@ -1,0 +1,23 @@
+{
+  "name": "@tcp/data",
+  "version": "1.0.0",
+  "description": "Database schemas and migrations for Trade Confirmation Platform",
+  "main": "index.js",
+  "scripts": {
+    "migrate": "node scripts/migrate.js",
+    "seed": "node scripts/seed.js",
+    "reset": "node scripts/reset.js",
+    "generate": "node scripts/generate-migration.js",
+    "test": "jest"
+  },
+  "dependencies": {
+    "sqlite3": "^5.1.6",
+    "uuid": "^9.0.0",
+    "date-fns": "^2.30.0"
+  },
+  "devDependencies": {
+    "@types/sqlite3": "^3.1.8",
+    "@types/uuid": "^9.0.2",
+    "jest": "^29.6.0"
+  }
+}
